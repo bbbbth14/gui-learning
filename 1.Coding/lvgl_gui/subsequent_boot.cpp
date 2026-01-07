@@ -161,35 +161,47 @@ void create_subsequent_boot_notification_screen(void)
 {
     bootup_screen = lv_obj_create(lv_scr_act());
     lv_obj_set_size(bootup_screen, LV_HOR_RES, LV_VER_RES);
-    lv_obj_set_style_bg_color(bootup_screen, lv_color_hex(0x0f3460), LV_PART_MAIN);
-    lv_obj_set_style_border_width(bootup_screen, 0, LV_PART_MAIN);
+    lv_obj_set_style_bg_color(bootup_screen, lv_color_hex(0x000000), LV_PART_MAIN);
+    lv_obj_set_style_border_width(bootup_screen, 2, LV_PART_MAIN);
+    lv_obj_set_style_border_color(bootup_screen, lv_color_hex(0xFFFFFF), LV_PART_MAIN);
     lv_obj_center(bootup_screen);
 
     /* Icon */
     lv_obj_t *icon = lv_label_create(bootup_screen);
     lv_label_set_text(icon, LV_SYMBOL_POWER);
     lv_obj_set_style_text_font(icon, &lv_font_montserrat_24, LV_PART_MAIN);
-    lv_obj_set_style_text_color(icon, lv_color_hex(0x16c79a), LV_PART_MAIN);
+    lv_obj_set_style_text_color(icon, lv_color_hex(0xFFFFFF), LV_PART_MAIN);
     lv_obj_align(icon, LV_ALIGN_CENTER, 0, -80);
 
     /* Title */
     lv_obj_t *title = lv_label_create(bootup_screen);
     lv_label_set_text(title, "SYSTEM BOOTING UP");
     lv_obj_set_style_text_font(title, &lv_font_montserrat_20, LV_PART_MAIN);
-    lv_obj_set_style_text_color(title, lv_color_hex(0x16c79a), LV_PART_MAIN);
+    lv_obj_set_style_text_color(title, lv_color_hex(0xFFFFFF), LV_PART_MAIN);
     lv_obj_align(title, LV_ALIGN_CENTER, 0, -30);
 
     /* Message */
     bootup_label = lv_label_create(bootup_screen);
     lv_label_set_text(bootup_label, "Initializing system...\nPlease wait");
-    lv_obj_set_style_text_color(bootup_label, lv_color_hex(0xffffff), LV_PART_MAIN);
+    lv_obj_set_style_text_color(bootup_label, lv_color_hex(0xFFFFFF), LV_PART_MAIN);
     lv_obj_set_style_text_align(bootup_label, LV_TEXT_ALIGN_CENTER, LV_PART_MAIN);
     lv_obj_align(bootup_label, LV_ALIGN_CENTER, 0, 30);
 
     /* Spinner */
     lv_obj_t *spinner = lv_spinner_create(bootup_screen, 1000, 60);
     lv_obj_set_size(spinner, 50, 50);
+    lv_obj_set_style_text_color(spinner, lv_color_hex(0xFFFFFF), LV_PART_MAIN);
     lv_obj_align(spinner, LV_ALIGN_CENTER, 0, 90);
+
+    /* Popup fade-in animation */
+    lv_anim_t a;
+    lv_anim_init(&a);
+    lv_anim_set_var(&a, bootup_screen);
+    lv_anim_set_values(&a, 0, 256);
+    lv_anim_set_time(&a, 300);
+    lv_anim_set_exec_cb(&a, (lv_anim_exec_xcb_t)lv_obj_set_style_opa);
+    lv_anim_set_path_cb(&a, lv_anim_path_ease_out);
+    lv_anim_start(&a);
 }
 
 /* BIEN-08-02-02: Display Safety Confirmation */
@@ -197,22 +209,23 @@ void create_subsequent_safety_confirmation_screen(void)
 {
     bootup_screen = lv_obj_create(lv_scr_act());
     lv_obj_set_size(bootup_screen, LV_HOR_RES, LV_VER_RES);
-    lv_obj_set_style_bg_color(bootup_screen, lv_color_hex(0x2d1b00), LV_PART_MAIN);
-    lv_obj_set_style_border_width(bootup_screen, 0, LV_PART_MAIN);
+    lv_obj_set_style_bg_color(bootup_screen, lv_color_hex(0x000000), LV_PART_MAIN);
+    lv_obj_set_style_border_width(bootup_screen, 2, LV_PART_MAIN);
+    lv_obj_set_style_border_color(bootup_screen, lv_color_hex(0xFFFFFF), LV_PART_MAIN);
     lv_obj_center(bootup_screen);
 
     /* Warning icon */
     lv_obj_t *icon = lv_label_create(bootup_screen);
     lv_label_set_text(icon, LV_SYMBOL_WARNING);
     lv_obj_set_style_text_font(icon, &lv_font_montserrat_24, LV_PART_MAIN);
-    lv_obj_set_style_text_color(icon, lv_color_hex(0xffaa00), LV_PART_MAIN);
+    lv_obj_set_style_text_color(icon, lv_color_hex(0xFFFFFF), LV_PART_MAIN);
     lv_obj_align(icon, LV_ALIGN_CENTER, 0, -80);
 
     /* Title */
     lv_obj_t *title = lv_label_create(bootup_screen);
     lv_label_set_text(title, "SAFETY CONFIRMATION");
     lv_obj_set_style_text_font(title, &lv_font_montserrat_20, LV_PART_MAIN);
-    lv_obj_set_style_text_color(title, lv_color_hex(0xffaa00), LV_PART_MAIN);
+    lv_obj_set_style_text_color(title, lv_color_hex(0xFFFFFF), LV_PART_MAIN);
     lv_obj_align(title, LV_ALIGN_CENTER, 0, -40);
 
     /* Safety message */
@@ -221,10 +234,20 @@ void create_subsequent_safety_confirmation_screen(void)
                       "SAFETY REMINDER\n\n"
                       "- Always stay alert\n"
                       "- System assists only");
-    lv_obj_set_style_text_color(bootup_label, lv_color_hex(0xffffff), LV_PART_MAIN);
+    lv_obj_set_style_text_color(bootup_label, lv_color_hex(0xFFFFFF), LV_PART_MAIN);
     lv_obj_set_style_text_align(bootup_label, LV_TEXT_ALIGN_CENTER, LV_PART_MAIN);
     lv_obj_set_style_text_font(bootup_label, &lv_font_montserrat_14, LV_PART_MAIN);
     lv_obj_align(bootup_label, LV_ALIGN_CENTER, 0, 30);
+
+    /* Popup fade-in animation */
+    lv_anim_t a;
+    lv_anim_init(&a);
+    lv_anim_set_var(&a, bootup_screen);
+    lv_anim_set_values(&a, 0, 256);
+    lv_anim_set_time(&a, 300);
+    lv_anim_set_exec_cb(&a, (lv_anim_exec_xcb_t)lv_obj_set_style_opa);
+    lv_anim_set_path_cb(&a, lv_anim_path_ease_out);
+    lv_anim_start(&a);
 }
 
 /* BIEN-08-02-03: Check fleet mode and display status */
@@ -246,20 +269,21 @@ void create_subsequent_nf_f_switching_screen(void)
         /* Create reboot notification screen */
         bootup_screen = lv_obj_create(lv_scr_act());
         lv_obj_set_size(bootup_screen, LV_HOR_RES, LV_VER_RES);
-        lv_obj_set_style_bg_color(bootup_screen, lv_color_hex(0x2d1b00), LV_PART_MAIN);
-        lv_obj_set_style_border_width(bootup_screen, 0, LV_PART_MAIN);
+        lv_obj_set_style_bg_color(bootup_screen, lv_color_hex(0x000000), LV_PART_MAIN);
+        lv_obj_set_style_border_width(bootup_screen, 2, LV_PART_MAIN);
+        lv_obj_set_style_border_color(bootup_screen, lv_color_hex(0xFFFFFF), LV_PART_MAIN);
         lv_obj_center(bootup_screen);
 
         lv_obj_t *icon = lv_label_create(bootup_screen);
         lv_label_set_text(icon, LV_SYMBOL_WARNING);
         lv_obj_set_style_text_font(icon, &lv_font_montserrat_24, LV_PART_MAIN);
-        lv_obj_set_style_text_color(icon, lv_color_hex(0xffaa00), LV_PART_MAIN);
+        lv_obj_set_style_text_color(icon, lv_color_hex(0xFFFFFF), LV_PART_MAIN);
         lv_obj_align(icon, LV_ALIGN_CENTER, 0, -100);
 
         lv_obj_t *title = lv_label_create(bootup_screen);
         lv_label_set_text(title, "MODE CHANGED");
         lv_obj_set_style_text_font(title, &lv_font_montserrat_20, LV_PART_MAIN);
-        lv_obj_set_style_text_color(title, lv_color_hex(0xffaa00), LV_PART_MAIN);
+        lv_obj_set_style_text_color(title, lv_color_hex(0xFFFFFF), LV_PART_MAIN);
         lv_obj_align(title, LV_ALIGN_CENTER, 0, -60);
 
         bootup_label = lv_label_create(bootup_screen);
@@ -269,9 +293,19 @@ void create_subsequent_nf_f_switching_screen(void)
                  is_fleet_mode ? "FLEET" : "NON-FLEET",
                  reboot_countdown);
         lv_label_set_text(bootup_label, msg);
-        lv_obj_set_style_text_color(bootup_label, lv_color_hex(0xffffff), LV_PART_MAIN);
+        lv_obj_set_style_text_color(bootup_label, lv_color_hex(0xFFFFFF), LV_PART_MAIN);
         lv_obj_set_style_text_align(bootup_label, LV_TEXT_ALIGN_CENTER, LV_PART_MAIN);
         lv_obj_align(bootup_label, LV_ALIGN_CENTER, 0, 30);
+
+        /* Popup fade-in animation */
+        lv_anim_t a;
+        lv_anim_init(&a);
+        lv_anim_set_var(&a, bootup_screen);
+        lv_anim_set_values(&a, 0, 256);
+        lv_anim_set_time(&a, 300);
+        lv_anim_set_exec_cb(&a, (lv_anim_exec_xcb_t)lv_obj_set_style_opa);
+        lv_anim_set_path_cb(&a, lv_anim_path_ease_out);
+        lv_anim_start(&a);
 
         /* Start mode change reboot countdown (2s delay then 5s countdown) */
         lv_timer_create(subsequent_mode_change_reboot_countdown_timer, 1000, NULL);
@@ -290,21 +324,22 @@ void create_subsequent_contract_info_screen(void)
 {
     bootup_screen = lv_obj_create(lv_scr_act());
     lv_obj_set_size(bootup_screen, LV_HOR_RES, LV_VER_RES);
-    lv_obj_set_style_bg_color(bootup_screen, is_contract_expired ? lv_color_hex(0x4a0000) : lv_color_hex(0x0f3460), LV_PART_MAIN);
-    lv_obj_set_style_border_width(bootup_screen, 0, LV_PART_MAIN);
+    lv_obj_set_style_bg_color(bootup_screen, lv_color_hex(0x000000), LV_PART_MAIN);
+    lv_obj_set_style_border_width(bootup_screen, 2, LV_PART_MAIN);
+    lv_obj_set_style_border_color(bootup_screen, lv_color_hex(0xFFFFFF), LV_PART_MAIN);
     lv_obj_center(bootup_screen);
 
     /* Icon */
     lv_obj_t *icon = lv_label_create(bootup_screen);
     lv_label_set_text(icon, is_contract_expired ? LV_SYMBOL_WARNING : LV_SYMBOL_FILE);
-    lv_obj_set_style_text_color(icon, is_contract_expired ? lv_color_hex(0xFF5722) : lv_color_hex(0x16c79a), LV_PART_MAIN);
+    lv_obj_set_style_text_color(icon, lv_color_hex(0xFFFFFF), LV_PART_MAIN);
     lv_obj_set_style_text_font(icon, &lv_font_montserrat_24, LV_PART_MAIN);
     lv_obj_align(icon, LV_ALIGN_CENTER, 0, -80);
 
     /* Title */
     lv_obj_t *title = lv_label_create(bootup_screen);
     lv_label_set_text(title, "CONTRACT INFORMATION");
-    lv_obj_set_style_text_color(title, is_contract_expired ? lv_color_hex(0xFF5722) : lv_color_hex(0x16c79a), LV_PART_MAIN);
+    lv_obj_set_style_text_color(title, lv_color_hex(0xFFFFFF), LV_PART_MAIN);
     lv_obj_set_style_text_font(title, &lv_font_montserrat_20, LV_PART_MAIN);
     lv_obj_align(title, LV_ALIGN_CENTER, 0, -40);
 
@@ -317,7 +352,7 @@ void create_subsequent_contract_info_screen(void)
                           "Your contract has expired.\n"
                           "Please contact support.\n\n"
                           "System cannot proceed.");
-        lv_obj_set_style_text_color(bootup_label, lv_color_hex(0xFF5722), LV_PART_MAIN);
+        lv_obj_set_style_text_color(bootup_label, lv_color_hex(0xFFFFFF), LV_PART_MAIN);
     }
     else
     {
@@ -326,11 +361,21 @@ void create_subsequent_contract_info_screen(void)
                           "Contract: ACTIVE\n"
                           "Valid until: 2027-12-31\n"
                           "Retrieved from server");
-        lv_obj_set_style_text_color(bootup_label, lv_color_hex(0xffffff), LV_PART_MAIN);
+        lv_obj_set_style_text_color(bootup_label, lv_color_hex(0xFFFFFF), LV_PART_MAIN);
     }
     lv_obj_set_style_text_align(bootup_label, LV_TEXT_ALIGN_CENTER, LV_PART_MAIN);
     lv_obj_set_style_text_font(bootup_label, &lv_font_montserrat_14, LV_PART_MAIN);
     lv_obj_align(bootup_label, LV_ALIGN_CENTER, 0, 30);
+
+    /* Popup fade-in animation */
+    lv_anim_t a;
+    lv_anim_init(&a);
+    lv_anim_set_var(&a, bootup_screen);
+    lv_anim_set_values(&a, 0, 256);
+    lv_anim_set_time(&a, 300);
+    lv_anim_set_exec_cb(&a, (lv_anim_exec_xcb_t)lv_obj_set_style_opa);
+    lv_anim_set_path_cb(&a, lv_anim_path_ease_out);
+    lv_anim_start(&a);
 }
 
 /* BIEN-08-02-05: Data Deployment Notification */

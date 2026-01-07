@@ -26,11 +26,6 @@ extern "C"
 
     /* Timers */
     void first_boot_stage_timer(lv_timer_t *timer);
-    void bootup_progress_timer(lv_timer_t *timer);
-    void transition_to_main_screen(lv_timer_t *timer);
-
-    /* Legacy */
-    void create_normal_bootup_screen(void);
 
 #ifdef __cplusplus
 }

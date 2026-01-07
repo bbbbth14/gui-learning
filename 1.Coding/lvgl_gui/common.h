@@ -71,7 +71,6 @@ extern "C"
     extern first_boot_stage_t first_boot_stage;
     extern subsequent_boot_stage_t subsequent_boot_stage;
     extern setup_guide_stage_t setup_stage;
-    extern int bootup_progress;
     extern int stage_delay_count;
     extern int reboot_countdown;
 

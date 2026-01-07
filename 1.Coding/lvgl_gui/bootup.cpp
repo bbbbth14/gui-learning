@@ -8,6 +8,7 @@
 #include "setup_guide.h"
 #include "subsequent_boot.h"
 #include "main_ui.h"
+#include "display.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -71,6 +72,9 @@ bool is_first_boot(void)
 /* Start bootup sequence - used for reboots */
 void start_bootup_sequence(void)
 {
+    /* Ensure main display is active */
+    lv_disp_set_default(get_main_display());
+
     if (is_first_boot())
     {
         current_bootup_state = BOOTUP_FIRST_TIME;
@@ -108,35 +112,47 @@ void create_booting_notification_screen(void)
 {
     bootup_screen = lv_obj_create(lv_scr_act());
     lv_obj_set_size(bootup_screen, LV_HOR_RES, LV_VER_RES);
-    lv_obj_set_style_bg_color(bootup_screen, lv_color_hex(0x1a1a2e), LV_PART_MAIN);
-    lv_obj_set_style_border_width(bootup_screen, 0, LV_PART_MAIN);
+    lv_obj_set_style_bg_color(bootup_screen, lv_color_hex(0x000000), LV_PART_MAIN);
+    lv_obj_set_style_border_width(bootup_screen, 2, LV_PART_MAIN);
+    lv_obj_set_style_border_color(bootup_screen, lv_color_hex(0xFFFFFF), LV_PART_MAIN);
     lv_obj_center(bootup_screen);
 
     /* Icon */
     lv_obj_t *icon = lv_label_create(bootup_screen);
     lv_label_set_text(icon, LV_SYMBOL_SETTINGS);
     lv_obj_set_style_text_font(icon, &lv_font_montserrat_24, LV_PART_MAIN);
-    lv_obj_set_style_text_color(icon, lv_color_hex(0x00d9ff), LV_PART_MAIN);
+    lv_obj_set_style_text_color(icon, lv_color_hex(0xFFFFFF), LV_PART_MAIN);
     lv_obj_align(icon, LV_ALIGN_CENTER, 0, -80);
 
     /* Title */
     lv_obj_t *title = lv_label_create(bootup_screen);
     lv_label_set_text(title, "SYSTEM BOOTING UP");
     lv_obj_set_style_text_font(title, &lv_font_montserrat_24, LV_PART_MAIN);
-    lv_obj_set_style_text_color(title, lv_color_hex(0x00d9ff), LV_PART_MAIN);
+    lv_obj_set_style_text_color(title, lv_color_hex(0xFFFFFF), LV_PART_MAIN);
     lv_obj_align(title, LV_ALIGN_CENTER, 0, -30);
 
     /* Message */
     bootup_label = lv_label_create(bootup_screen);
     lv_label_set_text(bootup_label, "Please wait...\nInitializing system components");
-    lv_obj_set_style_text_color(bootup_label, lv_color_hex(0xffffff), LV_PART_MAIN);
+    lv_obj_set_style_text_color(bootup_label, lv_color_hex(0xFFFFFF), LV_PART_MAIN);
     lv_obj_set_style_text_align(bootup_label, LV_TEXT_ALIGN_CENTER, LV_PART_MAIN);
     lv_obj_align(bootup_label, LV_ALIGN_CENTER, 0, 30);
 
     /* Spinner */
     lv_obj_t *spinner = lv_spinner_create(bootup_screen, 1000, 60);
     lv_obj_set_size(spinner, 50, 50);
+    lv_obj_set_style_text_color(spinner, lv_color_hex(0xFFFFFF), LV_PART_MAIN);
     lv_obj_align(spinner, LV_ALIGN_CENTER, 0, 90);
+
+    /* Popup fade-in animation */
+    lv_anim_t a;
+    lv_anim_init(&a);
+    lv_anim_set_var(&a, bootup_screen);
+    lv_anim_set_values(&a, 0, 256);
+    lv_anim_set_time(&a, 300);
+    lv_anim_set_exec_cb(&a, (lv_anim_exec_xcb_t)lv_obj_set_style_opa);
+    lv_anim_set_path_cb(&a, lv_anim_path_ease_out);
+    lv_anim_start(&a);
 }
 
 /* BIEN-06-01-02: Create safety confirmation screen (4 seconds) */
@@ -275,90 +291,5 @@ void first_boot_stage_timer(lv_timer_t *timer)
     case FIRST_BOOT_DONE:
         lv_timer_del(timer);
         break;
-    }
-}
-
-/* LEGACY: Create normal bootup screen (deprecated) */
-void create_normal_bootup_screen(void)
-{
-    bootup_screen = lv_obj_create(lv_scr_act());
-    lv_obj_set_size(bootup_screen, LV_HOR_RES, LV_VER_RES);
-    lv_obj_set_style_bg_color(bootup_screen, lv_color_hex(0x0f3460), LV_PART_MAIN);
-    lv_obj_set_style_border_width(bootup_screen, 0, LV_PART_MAIN);
-    lv_obj_center(bootup_screen);
-
-    lv_obj_t *icon = lv_label_create(bootup_screen);
-    lv_label_set_text(icon, LV_SYMBOL_POWER);
-    lv_obj_set_style_text_font(icon, &lv_font_montserrat_24, LV_PART_MAIN);
-    lv_obj_set_style_text_color(icon, lv_color_hex(0x16c79a), LV_PART_MAIN);
-    lv_obj_align(icon, LV_ALIGN_CENTER, 0, -80);
-
-    lv_obj_t *message = lv_label_create(bootup_screen);
-    lv_label_set_text(message, "System Starting...");
-    lv_obj_set_style_text_font(message, &lv_font_montserrat_20, LV_PART_MAIN);
-    lv_obj_set_style_text_color(message, lv_color_hex(0xffffff), LV_PART_MAIN);
-    lv_obj_align(message, LV_ALIGN_CENTER, 0, -30);
-
-    progress_bar = lv_bar_create(bootup_screen);
-    lv_obj_set_size(progress_bar, 300, 20);
-    lv_obj_align(progress_bar, LV_ALIGN_CENTER, 0, 20);
-    lv_obj_set_style_bg_color(progress_bar, lv_color_hex(0x1e5f74), LV_PART_MAIN);
-    lv_obj_set_style_bg_color(progress_bar, lv_color_hex(0x16c79a), LV_PART_INDICATOR);
-    lv_bar_set_value(progress_bar, 0, LV_ANIM_OFF);
-
-    bootup_label = lv_label_create(bootup_screen);
-    lv_label_set_text(bootup_label, "Loading...");
-    lv_obj_set_style_text_color(bootup_label, lv_color_hex(0xaaaaaa), LV_PART_MAIN);
-    lv_obj_align(bootup_label, LV_ALIGN_CENTER, 0, 60);
-}
-
-/* Transition from bootup to main screen */
-void transition_to_main_screen(lv_timer_t *timer)
-{
-    (void)timer;
-    printf("Bootup complete, transitioning to main screen\n");
-
-    lv_obj_del(bootup_screen);
-    create_main_screen();
-    start_clock_timer();
-
-    current_bootup_state = BOOTUP_COMPLETE;
-}
-
-/* Bootup progress timer callback */
-void bootup_progress_timer(lv_timer_t *timer)
-{
-    bootup_progress += 5;
-
-    lv_bar_set_value(progress_bar, bootup_progress, LV_ANIM_ON);
-
-    if (current_bootup_state == BOOTUP_FIRST_TIME)
-    {
-        if (bootup_progress < 20)
-            lv_label_set_text(bootup_label, "Initializing hardware...");
-        else if (bootup_progress < 40)
-            lv_label_set_text(bootup_label, "Loading configurations...");
-        else if (bootup_progress < 60)
-            lv_label_set_text(bootup_label, "Setting up user interface...");
-        else if (bootup_progress < 80)
-            lv_label_set_text(bootup_label, "Preparing system services...");
-        else if (bootup_progress < 100)
-            lv_label_set_text(bootup_label, "Finalizing setup...");
-    }
-    else
-    {
-        if (bootup_progress < 30)
-            lv_label_set_text(bootup_label, "Checking system status...");
-        else if (bootup_progress < 60)
-            lv_label_set_text(bootup_label, "Loading user data...");
-        else if (bootup_progress < 90)
-            lv_label_set_text(bootup_label, "Starting services...");
-    }
-
-    if (bootup_progress >= 100)
-    {
-        lv_label_set_text(bootup_label, "Ready!");
-        lv_timer_del(timer);
-        lv_timer_create(transition_to_main_screen, 800, NULL);
     }
 }

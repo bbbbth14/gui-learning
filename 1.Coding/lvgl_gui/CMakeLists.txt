@@ -31,6 +31,7 @@ file(GLOB DRIVER_SOURCES
 # Create executable with C++ source files
 add_executable(lvgl_demo
     main.cpp
+    display.cpp
     bootup.cpp
     setup_guide.cpp
     subsequent_boot.cpp

@@ -13,6 +13,7 @@ extern "C"
 
 #include "lvgl/lvgl.h"
 #include "common.h"
+#include <stdbool.h>
 
     /* Main screen creation */
     void create_main_screen(void);
@@ -30,6 +31,17 @@ extern "C"
     /* Notification functions */
     void show_update_notification(void); /* System update for subsequent boot */
     void show_driving_advice(void);      /* Driving advice for first boot */
+
+    /* Menu control functions - called by button handlers */
+    void menu_navigate_up(void);
+    void menu_navigate_down(void);
+    void menu_select_item(void);
+    void menu_emergency_call(void);
+    void menu_mic_toggle(void);
+
+    /* Getter functions for menu state */
+    bool is_menu_visible(void);
+    lv_obj_t *get_menu_panel(void);
 
 #ifdef __cplusplus
 }

@@ -19,7 +19,6 @@ subsequent_boot_stage_t subsequent_boot_stage = SUBSEQUENT_BOOT_NOTIFICATION;
 setup_guide_stage_t setup_stage = SETUP_GUIDE_MAIN;
 
 /* Progress counters */
-int bootup_progress = 0;
 int stage_delay_count = 0;
 int reboot_countdown = 5;
 

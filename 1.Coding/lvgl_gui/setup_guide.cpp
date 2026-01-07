@@ -649,22 +649,23 @@ void create_fleet_mode_match_screen(void)
 {
     bootup_screen = lv_obj_create(lv_scr_act());
     lv_obj_set_size(bootup_screen, LV_HOR_RES, LV_VER_RES);
-    lv_obj_set_style_bg_color(bootup_screen, lv_color_hex(0x0f3460), LV_PART_MAIN);
-    lv_obj_set_style_border_width(bootup_screen, 0, LV_PART_MAIN);
+    lv_obj_set_style_bg_color(bootup_screen, lv_color_hex(0x000000), LV_PART_MAIN);
+    lv_obj_set_style_border_width(bootup_screen, 2, LV_PART_MAIN);
+    lv_obj_set_style_border_color(bootup_screen, lv_color_hex(0xFFFFFF), LV_PART_MAIN);
     lv_obj_center(bootup_screen);
 
     /* Icon */
     lv_obj_t *icon = lv_label_create(bootup_screen);
     lv_label_set_text(icon, LV_SYMBOL_OK);
     lv_obj_set_style_text_font(icon, &lv_font_montserrat_24, LV_PART_MAIN);
-    lv_obj_set_style_text_color(icon, lv_color_hex(0x16c79a), LV_PART_MAIN);
+    lv_obj_set_style_text_color(icon, lv_color_hex(0xFFFFFF), LV_PART_MAIN);
     lv_obj_align(icon, LV_ALIGN_CENTER, 0, -80);
 
     /* Title */
     lv_obj_t *title = lv_label_create(bootup_screen);
     lv_label_set_text(title, "OPERATING MODE");
     lv_obj_set_style_text_font(title, &lv_font_montserrat_20, LV_PART_MAIN);
-    lv_obj_set_style_text_color(title, lv_color_hex(0x16c79a), LV_PART_MAIN);
+    lv_obj_set_style_text_color(title, lv_color_hex(0xFFFFFF), LV_PART_MAIN);
     lv_obj_align(title, LV_ALIGN_CENTER, 0, -40);
 
     /* Current mode display */
@@ -674,10 +675,20 @@ void create_fleet_mode_match_screen(void)
              "Current Mode:\n\n%s MODE",
              is_fleet_mode ? "FLEET" : "NON-FLEET");
     lv_label_set_text(bootup_label, mode_text);
-    lv_obj_set_style_text_color(bootup_label, lv_color_hex(0xffffff), LV_PART_MAIN);
+    lv_obj_set_style_text_color(bootup_label, lv_color_hex(0xFFFFFF), LV_PART_MAIN);
     lv_obj_set_style_text_align(bootup_label, LV_TEXT_ALIGN_CENTER, LV_PART_MAIN);
     lv_obj_set_style_text_font(bootup_label, &lv_font_montserrat_16, LV_PART_MAIN);
     lv_obj_align(bootup_label, LV_ALIGN_CENTER, 0, 20);
+
+    /* Popup fade-in animation */
+    lv_anim_t a;
+    lv_anim_init(&a);
+    lv_anim_set_var(&a, bootup_screen);
+    lv_anim_set_values(&a, 0, 256);
+    lv_anim_set_time(&a, 300);
+    lv_anim_set_exec_cb(&a, (lv_anim_exec_xcb_t)lv_obj_set_style_opa);
+    lv_anim_set_path_cb(&a, lv_anim_path_ease_out);
+    lv_anim_start(&a);
 
     /* Auto-advance after 3 seconds */
     lv_timer_t *timer = lv_timer_create([](lv_timer_t *t)
